@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inscription - Ecol Taarif</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+</head>
+<body>
+  <nav class="nav glass">
+    <div class="brand">Ecol‑Taarif</div>
+    <div class="links">
+      <a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+      <a href="registration.html" data-fr="Inscription" data_ar="التسجيل">Inscription</a>
+      <a href="appointment.html" data-fr="Rendez-vous" data_ar="موعد">Rendez‑vous</a>
+      <a href="admin.html" data-fr="Admin" data_ar="الإدارة">Admin</a>
+      <button id="lang-toggle">FR/AR</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="glass card form-card">
+      <h2 data-fr="Formulaire d'inscription" data-ar="استمارة التسجيل"></h2>
+
+      <form id="regForm">
+        <label data-fr="Nom complet" data-ar="الاسم الكامل"></label>
+        <input type="text" id="name" required>
+
+        <label data-fr="Date de naissance" data_ar="تاريخ الازدياد"></label>
+        <input type="date" id="dob" required>
+
+        <label data-fr="Niveau demandé" data_ar="المستوى المطلوب"></label>
+        <select id="level" required>
+          <option value="primaire" data-fr="Primaire" data-ar="الابتدائي"></option>
+          <option value="college" data-fr="Collège" data_ar="الإعدادي"></option>
+          <option value="lycee" data-fr="Lycée" data_ar="الثانوي"></option>
+        </select>
+
+        <label data-fr="Téléphone parent" data_ar="رقم ولي الأمر"></label>
+        <input type="tel" id="phone" required>
+
+        <label data-fr="Ville" data_ar="المدينة"></label>
+        <input type="text" id="city">
+
+        <label data-fr="Notes" data_ar="ملاحظات"></label>
+        <textarea id="notes"></textarea>
+
+        <button type="submit" class="btn" data-fr="Envoyer la demande" data_ar="إرسال الطلب"></button>
+      </form>
+
+      <p class="hint" data-fr="Après envoi, la demande sera envoyée à l'email de l'administration et sauvegardée localement." data_ar="بعد الإرسال، ستصل الطلب للإيميل الإداري وتحفظ محليا."></p>
+    </section>
+  </main>
+
+  <footer class="footer glass">
+    <p>© 2025 Ecole Ta'arif</p>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+  // Initialize EmailJS - replace user ID
+  (function(){
+    if(window.emailjs) emailjs.init('YOUR_EMAILJS_USER_ID');
+  })();
+
+  // helper: save to localStorage and send email
+  document.getElementById('regForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = {
+      name: document.getElementById('name').value,
+      dob: document.getElementById('dob').value,
+      level: document.getElementById('level').value,
+      phone: document.getElementById('phone').value,
+      city: document.getElementById('city').value,
+      notes: document.getElementById('notes').value,
+      date: new Date().toISOString()
+    };
+
+    // save locally
+    const arr = JSON.parse(localStorage.getItem('ecol_reg')||'[]');
+    arr.unshift(data);
+    localStorage.setItem('ecol_reg', JSON.stringify(arr));
+
+    // send email via EmailJS - replace service_id & template_id
+    if(window.emailjs){
+      emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID', data)
+        .then(()=> alert('Demande envoyée / الطلب مرسل'))
+        .catch(()=> alert('Erreur envoi email — vérifier EmailJS'));
+    } else {
+      alert('Demande sauvegardée localement. Configurez EmailJS pour envoi par email.');
+    }
+
+    this.reset();
+  });
+  </script>
+</body>
+</html>

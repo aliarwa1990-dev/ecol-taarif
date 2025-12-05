@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - Ecol Taarif</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav glass">
+    <div class="brand">Ecol‑Taarif</div>
+    <div class="links">
+      <a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+      <a href="registration.html" data-fr="Inscription" data_ar="التسجيل">Inscription</a>
+      <a href="appointment.html" data-fr="Rendez-vous" data_ar="موعد">Rendez‑vous</a>
+      <a href="admin.html" data-fr="Admin" data_ar="الإدارة">Admin</a>
+      <button id="lang-toggle">FR/AR</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="glass card">
+      <h2 data-fr="Tableau de bord" data-ar="لوحة القيادة"></h2>
+      <div id="stats" class="grid-3"></div>
+
+      <h3 data-fr="Dernières demandes d'inscription" data_ar="أحدث طلبات التسجيل"></h3>
+      <div id="regs"></div>
+
+      <h3 data-fr="Derniers rendez-vous" data_ar="أحدث المواعيد"></h3>
+      <div id="apps"></div>
+
+      <button id="clear" class="btn outline" data-fr="Vider les données locales" data_ar="مسح البيانات المحلية"></button>
+    </section>
+  </main>
+
+  <footer class="footer glass">
+    <p>© 2025 Ecole Ta'arif</p>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+  function render(){
+    const regs = JSON.parse(localStorage.getItem('ecol_reg')||'[]');
+    const apps = JSON.parse(localStorage.getItem('ecol_apps')||'[]');
+
+    document.getElementById('stats').innerHTML = `
+      <div class="stat"><strong>${regs.length}</strong><div data-fr="Inscriptions" data-ar="طلبات"></div></div>
+      <div class="stat"><strong>${apps.length}</strong><div data-fr="Rendez-vous" data_ar="مواعيد"></div></div>
+      <div class="stat"><strong>${Math.max(0, Math.floor((regs.length+apps.length)/5))}</strong><div data-fr="Nouveaux" data_ar="جديد"></div></div>
+    `;
+
+    const regsEl = document.getElementById('regs');
+    regsEl.innerHTML = regs.map(r=>`<div class="item"><strong>${r.name}</strong> — ${r.level} — ${r.phone}</div>`).join('') || '<p data-fr="Aucun" data_ar="لا يوجد"></p>';
+
+    const appsEl = document.getElementById('apps');
+    appsEl.innerHTML = apps.map(a=>`<div class="item"><strong>${a.name}</strong> — ${a.date} ${a.time||''} — ${a.type}</div>`).join('') || '<p data-fr="Aucun" data_ar="لا يوجد"></p>';
+  }
+
+  document.getElementById('clear').addEventListener('click', function(){
+    if(confirm('Effacer toutes les données locales? / حذف جميع البيانات المحلية؟')){
+      localStorage.removeItem('ecol_reg');
+      localStorage.removeItem('ecol_apps');
+      render();
+    }
+  });
+
+  render();
+  </script>
+</body>
+</html>

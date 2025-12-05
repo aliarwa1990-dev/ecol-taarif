@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rendez-vous - Ecol Taarif</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+</head>
+<body>
+  <nav class="nav glass">
+    <div class="brand">Ecol‑Taarif</div>
+    <div class="links">
+      <a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+      <a href="registration.html" data-fr="Inscription" data_ar="التسجيل">Inscription</a>
+      <a href="appointment.html" data-fr="Rendez-vous" data_ar="موعد">Rendez‑vous</a>
+      <a href="admin.html" data-fr="Admin" data_ar="الإدارة">Admin</a>
+      <button id="lang-toggle">FR/AR</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="glass card form-card">
+      <h2 data-fr="Prendre un rendez-vous" data-ar="حجز موعد"></h2>
+
+      <form id="appForm">
+        <label data-fr="Nom" data_ar="الاسم"></label>
+        <input type="text" id="a_name" required>
+
+        <label data-fr="Téléphone" data_ar="الهاتف"></label>
+        <input type="tel" id="a_phone" required>
+
+        <label data-fr="Type de rendez-vous" data_ar="نوع الموعد"></label>
+        <select id="a_type">
+          <option value="inscription" data-fr="Inscription" data-ar="التسجيل"></option>
+          <option value="conseil" data-fr="Conseil" data-ar="استشارة"></option>
+          <option value="autre" data-fr="Autre" data_ar="أخرى"></option>
+        </select>
+
+        <label data-fr="Date" data_ar="اليوم"></label>
+        <input type="date" id="a_date" required>
+
+        <label data-fr="Heure" data_ar="الساعة"></label>
+        <input type="time" id="a_time" required>
+
+        <label data-fr="Notes" data_ar="ملاحظات"></label>
+        <textarea id="a_notes"></textarea>
+
+        <button type="submit" class="btn" data-fr="Confirmer" data_ar="تأكيد"></button>
+      </form>
+
+      <p class="hint" data-fr="Le rendez-vous sera enregistré localement et envoyé par email." data_ar="سيسجل الموعد محليا ويُرسل عبر الإيميل."></p>
+    </section>
+  </main>
+
+  <footer class="footer glass">
+    <p>© 2025 Ecole Ta'arif</p>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+  (function(){
+    if(window.emailjs) emailjs.init('YOUR_EMAILJS_USER_ID');
+  })();
+
+  document.getElementById('appForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = {
+      name: document.getElementById('a_name').value,
+      phone: document.getElementById('a_phone').value,
+      type: document.getElementById('a_type').value,
+      date: document.getElementById('a_date').value,
+      time: document.getElementById('a_time').value,
+      notes: document.getElementById('a_notes').value
+    };
+
+    // save locally
+    const arr = JSON.parse(localStorage.getItem('ecol_apps')||'[]');
+    arr.unshift(data);
+    localStorage.setItem('ecol_apps', JSON.stringify(arr));
+
+    // send email
+    if(window.emailjs){
+      emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID', data)
+        .then(()=> alert('Rendez-vous envoyé / تم تأكيد الموعد'))
+        .catch(()=> alert('Erreur envoi email — vérifier EmailJS'));
+    } else {
+      alert('Rendez-vous sauvegardé localement. Configurez EmailJS pour envoi par email.');
+    }
+
+    this.reset();
+  });
+  </script>
+</body>
+</html>

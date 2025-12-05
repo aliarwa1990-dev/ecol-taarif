@@ -1,0 +1,77 @@
+/* Modern Glass style */
+:root{
+  --bg: linear-gradient(180deg,#0f1724 0%, #071028 100%);
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.08);
+  --accent: rgba(0,173,239,0.9);
+  --text: #e6eef8;
+  --muted: rgba(230,238,248,0.7);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, system-ui, Arial;
+  background: radial-gradient(circle at 10% 10%, rgba(0,173,239,0.08), transparent 10%), var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+}
+
+/* glass container */
+.glass{
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px) saturate(120%);
+  padding:12px;
+  border-radius:12px;
+}
+
+/* nav */
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px 20px;
+  margin:14px;
+}
+.brand .logo{font-weight:700;color:var(--accent)}
+.links a{color:var(--muted);margin:0 8px;text-decoration:none}
+.links button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:6px 8px;border-radius:8px}
+
+/* hero */
+.hero{
+  margin:20px;
+  padding:34px;
+  border-radius:16px;
+  text-align:center;
+}
+.hero h1{font-size:28px;margin:0 0 8px}
+.btn{background:var(--accent);color:#001827;padding:10px 16px;border-radius:10px;text-decoration:none;border:none;cursor:pointer}
+.btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+
+/* layout */
+.container{max-width:980px;margin:20px auto;padding:0 16px}
+.card{padding:18px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:10px}
+.grid-3{display:flex;gap:12px}
+.stat{background:transparent;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);flex:1;text-align:center}
+
+/* forms */
+.form-card input, .form-card select, .form-card textarea{
+  width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)
+}
+.hint{color:var(--muted);font-size:14px}
+.item{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);margin:6px 0;background:rgba(255,255,255,0.02)}
+
+/* footer */
+.footer{margin:20px;padding:12px;text-align:center;color:var(--muted)}
+
+/* responsive */
+@media (max-width:800px){
+  .grid{grid-template-columns:1fr}
+  .nav{flex-direction:column;align-items:flex-start}
+}
